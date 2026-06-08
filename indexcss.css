@@ -1,0 +1,128 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+  color: white;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  display: flex;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  background: #1c1c1c;
+  padding: 15px;
+  border-radius: 20px;
+  display: flex;
+  justify-content:center;
+  align-items: center;
+  margin-bottom: 20px;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+}
+
+/* ===== CARDS GRID ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #1c1c1c;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.4);
+}
+
+/* ===== BURGER MENU ===== */
+.menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.burger {
+  font-size: 40px;
+  cursor: pointer;
+  color: white;
+}
+
+#toggle {
+  display: none;
+}
+
+/* ===== DROPDOWN MENU ===== */
+.dropdown {
+  position: fixed;
+  top: 20px;
+  left: 70px;
+  background: #1c1c1c;
+  width: 180px;
+  display: none;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 1001;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.dropdown a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 15px;
+  border-bottom: 1px solid #333;
+  transition: background 0.3s;
+}
+
+.dropdown a:hover {
+  background: red;
+}
+
+/* ===== TOGGLE DROPDOWN ===== */
+#toggle:checked ~ .dropdown {
+  display: block;
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dropdown {
+    left: 20px;
+    width: 90%;
+  }
+
+  .topbar {
+    flex-direction: column;
+    text-align: center;
+  }
+}

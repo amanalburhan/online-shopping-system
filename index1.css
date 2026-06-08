@@ -1,0 +1,104 @@
+/* Reset + base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #0f0f0f;
+  color: white;
+}
+
+/* Layout container */
+.container {
+  display: flex;
+}
+
+/* Main content */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Topbar */
+.topbar {
+  background: #1c1c1c;
+  padding: 15px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+/* Cards grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+  background: #222;
+}
+
+/* Burger menu */
+.menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.burger {
+  font-size: 40px;
+  cursor: pointer;
+  color: white;
+}
+
+#toggle {
+  display: none;
+}
+
+/* Dropdown menu */
+.dropdown {
+  position: fixed;          /* stays in viewport */
+  top: 20px;                /* same vertical as burger */
+  left: 70px;               /* opens to the right of burger */
+  background: #1c1c1c;
+  width: 180px;
+  display: none;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 1001;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* Dropdown links */
+.dropdown a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 15px;
+  border-bottom: 1px solid #333;
+  transition: background 0.3s;
+}
+
+.dropdown a:hover {
+  background: red;
+}
+
+/* Toggle dropdown visibility */
+#toggle:checked ~ .dropdown {
+  display: block;
+}
